@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Kenji Miyasato, Creador de contenido</title>
+    <meta name="description" content="Museo digital interactivo sobre las armas del Viejo Oeste Americano.">
+    <link rel="preconnect" href="https://images.unsplash.com">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  </head>
+  <body>
+    <script id="arsenal-data" type="application/json">{{ arsenal | tojson }}</script>
+
+    <header class="hero" id="top">
+      <div class="hero__image" data-parallax></div>
+      <div class="hero__veil"></div>
+      <nav class="nav glass">
+        <a href="#top" class="brand">The Frontier Arsenal</a>
+        <div class="nav__links">
+          <a href="#creator">Creador de contenido</a>
+          <a href="#timeline">Timeline</a>
+          <a href="#gallery">Galería</a>
+          <a href="#map">Mapa</a>
+          <a href="#legends">Leyendas</a>
+        </div>
+      </nav>
+      <section class="hero__content reveal">
+        <p class="eyebrow">Digital Frontier Museum</p>
+        <h1>Kenji Miyasato, Creador de contenido</h1>
+        <p class="hero__subtitle">The Frontier Arsenal · La historia de las armas que construyeron el Oeste Americano.</p>
+        <div class="hero__actions">
+          <a class="button button--gold" href="#gallery">Explorar colección</a>
+          <button class="button button--ghost" id="wind-toggle" type="button">Viento opcional</button>
+        </div>
+      </section>
+    </header>
+
+    <main>
+      <section class="search-panel glass reveal" aria-label="Buscador inteligente">
+        <span class="search-panel__icon">⌕</span>
+        <input id="search-input" type="search" placeholder="Buscar armas, personajes o eventos históricos..." autocomplete="off">
+        <div id="search-results" class="search-results" hidden></div>
+      </section>
+
+      <section class="creator-exhibit" id="creator">
+        <div class="creator-exhibit__frame reveal">
+          <img src="{{ url_for('creator_image') }}" alt="Retrato western de Kenji Miyasato">
+        </div>
+        <div class="creator-exhibit__content reveal">
+          <p class="eyebrow">Exposición principal · Creador</p>
+          <h2>Creador de contenido</h2>
+          <p class="creator-exhibit__credit">Kenji Miyasato</p>
+          <blockquote class="creator-exhibit__quote">
+            “Si nunca estás dispuesto a hacer un bufón, nunca harás nada verdaderamente nuevo”
+          </blockquote>
+          <p>
+            Una presencia visual central para conectar el universo western con la creatividad digital, la narrativa histórica
+            y la construcción de una marca personal memorable.
+          </p>
+        </div>
+      </section>
+
+      <section class="section" id="timeline">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Cronología interactiva</p>
+          <h2>Un siglo de ingeniería fronteriza</h2>
+          <p>Del revólver de pólvora negra al rifle de repetición, cada pieza revela una tensión entre industria, territorio y mito.</p>
+        </div>
+        <div class="timeline" id="timeline-list"></div>
+      </section>
+
+      <section class="section section--light" id="gallery">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Modo exploración</p>
+          <h2>Galería 3D de artefactos</h2>
+          <p>Tarjetas premium con rotación, profundidad visual y acceso directo a fichas técnicas, historia y modo museo.</p>
+        </div>
+        <div class="filters" id="filters"></div>
+        <div class="gallery" id="weapon-gallery"></div>
+      </section>
+
+      <section class="section section--panel" id="compare">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Comparador interactivo</p>
+          <h2>Dos artefactos, una frontera</h2>
+          <p>Selecciona dos piezas para comparar alcance, capacidad, peso, recarga y popularidad histórica.</p>
+        </div>
+        <div class="compare-shell glass">
+          <div class="compare-pills" id="compare-pills"></div>
+          <div class="compare-content" id="compare-content"></div>
+        </div>
+      </section>
+
+      <section class="section section--light" id="map">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Mapa histórico</p>
+          <h2>Geografía del mito armado</h2>
+          <p>Ciudades, fortines, ferrocarriles y batallas conectan tecnología, comercio y poder territorial.</p>
+        </div>
+        <div class="map-layout">
+          <div class="map-card">
+            <svg id="west-map" viewBox="0 0 100 80" role="img" aria-label="Mapa interactivo del Oeste Americano"></svg>
+          </div>
+          <aside class="map-detail" id="map-detail"></aside>
+        </div>
+      </section>
+
+      <section class="section" id="legends">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Legends of the West</p>
+          <h2>Personajes, reputación y metal</h2>
+          <p>El mito del Oeste se construyó tanto con biografías como con objetos. Cada leyenda arrastra una tecnología asociada.</p>
+        </div>
+        <div class="legends" id="legends-list"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div>
+        <p class="footer__title">The Frontier Arsenal</p>
+        <p>Digital museum prototype · Python, Flask, HTML, CSS y JavaScript vanilla.</p>
+      </div>
+      <a href="#top">Volver arriba</a>
+    </footer>
+
+    <aside class="drawer" id="weapon-drawer" aria-hidden="true"></aside>
+    <section class="museum" id="museum-mode" aria-hidden="true"></section>
+
+    <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+  </body>
+</html>

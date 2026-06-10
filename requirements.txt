@@ -1,0 +1,6 @@
+httpx
+python-dotenv
+schedule
+typer
+rich
+flask
